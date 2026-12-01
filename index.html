@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地区放送（防災無線）自動音声発信システム | プロジェクト公開ページ</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #eff6ff;
+    --accent: #0ea5e9;
+    --success: #059669;
+    --dark: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+    line-height: 1.75;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+    color: #fff;
+    padding: 64px 20px 72px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.6rem);
+    line-height: 1.3;
+    margin-bottom: 16px;
+    font-weight: 800;
+  }
+  header p {
+    max-width: 720px;
+    margin: 0 auto 28px;
+    font-size: 1.05rem;
+    opacity: 0.95;
+  }
+  .cta-group {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+  .btn-white { background: #fff; color: var(--primary); }
+  .btn-outline { background: rgba(255,255,255,0.15); color: #fff; border: 1.5px solid rgba(255,255,255,0.7); }
+
+  main { max-width: 1000px; margin: -36px auto 64px; padding: 0 20px; }
+  section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px 36px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--border);
+  }
+  h2 {
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
+
+  /* Diagram */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .flow-card {
+    background: var(--primary-light);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-step {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .flow-icon { font-size: 2.2rem; margin-bottom: 8px; display: block; }
+  .flow-card h3 { font-size: 1.05rem; color: var(--dark); margin-bottom: 8px; }
+  .flow-card p { font-size: 0.88rem; color: var(--text); }
+
+  /* Before After */
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .ba-grid { grid-template-columns: 1fr; } }
+  .ba-box { padding: 24px; border-radius: 12px; }
+  .ba-before { background: #fef2f2; border: 1px solid #fecaca; }
+  .ba-after { background: #ecfdf5; border: 1px solid #a7f3d0; }
+  .ba-box h3 { font-size: 1.1rem; margin-bottom: 12px; }
+  .ba-before h3 { color: #991b1b; }
+  .ba-after h3 { color: #065f46; }
+  .ba-box ul { padding-left: 20px; }
+  .ba-box li { margin-bottom: 8px; font-size: 0.94rem; }
+
+  /* Video Placeholder */
+  .video-box {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 14px;
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .video-frame {
+    max-width: 320px;
+    aspect-ratio: 9 / 16;
+    margin: 20px auto 0;
+    background: #1e293b;
+    border: 2px dashed #475569;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+  }
+
+  /* Security Grid */
+  .sec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .sec-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    background: #fff;
+  }
+  .sec-item h3 { font-size: 1rem; color: var(--primary); margin-bottom: 8px; }
+  .sec-item p { font-size: 0.88rem; }
+
+  /* Cost Table */
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { border: 1px solid var(--border); padding: 12px 16px; text-align: left; font-size: 0.94rem; }
+  th { background: #f1f5f9; color: var(--dark); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 24px 20px 48px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">地域DX・防災無線自動化オープンプロジェクト</span>
+  <h1>スマホひとつで町内放送！<br>地区放送システム自動音声発信</h1>
+  <p>Googleフォームに文章を入力するだけで、AIアナウンサーが地区放送装置へ自動発信。<br>固定電話への移動や緊張する肉声吹き込みをなくし、誰でも・どこからでも確実な情報伝達を実現しました。</p>
+  <div class="cta-group">
+    <a href="#demo-video" class="btn btn-white">▶ 実際の放送映像を見る</a>
+    <a href="#setup-guide" class="btn btn-outline">⚙️ 仕組み・導入手順（GitHub）</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>✨ 導入の背景と効果（Before / After）</h2>
+    <p class="section-sub">従来の電話操作による町内放送の課題を、低コストなクラウド連携で解決しました。</p>
+    <div class="ba-grid">
+      <div class="ba-box ba-before">
+        <h3>❌ 従来の課題（Before）</h3>
+        <ul>
+          <li>固定電話がある場所まで移動しないと放送できない</li>
+          <li>音声ガイダンスに合わせて手動でプッシュ操作が必要</li>
+          <li>担当者によって声の聞き取りやすさにバラつきがある</li>
+          <li>予約放送や「いつ誰が何を放送したか」の記録管理が大変</li>
+        </ul>
+      </div>
+      <div class="ba-box ba-after">
+        <h3>✅ システム導入後（After）</h3>
+        <ul>
+          <li>スマホやPCから<strong>外出先でも10秒で放送指示</strong>が可能</li>
+          <li>ガイダンス待機からプッシュ操作まで<strong>完全自動化</strong></li>
+          <li>最新の日本語AI音声で<strong>高齢者にも聞き取りやすい放送</strong></li>
+          <li>送信者・日時・原稿・通話録音を<strong>スプレッドシートに自動記録</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔄 5分でわかる！自動放送の仕組み</h2>
+    <p class="section-sub">特別な専用機器は一切不要。普段使っているGoogleの仕組みとクラウド電話（Twilio）を組み合わせています。</p>
+    <div class="flow-grid">
+      <div class="flow-card">
+        <span class="flow-step">STEP 1</span>
+        <span class="flow-icon">📱</span>
+        <h3>フォームに入力</h3>
+        <p>許可された役員がスマホから「4桁ID・放送原稿・日時」を送信します。</p>
+      </div>
+      <div class="flow-card">
+        <span class="flow-step">STEP 2</span>
+        <span class="flow-icon">🛡️</span>
+        <h3>本人確認と予約管理</h3>
+        <p>Googleアカウントを許可リストと照合し、即時または指定時刻に自動起動します。</p>
+      </div>
+      <div class="flow-card">
+        <span class="flow-step">STEP 3</span>
+        <span class="flow-icon">📞</span>
+        <h3>国内050番号で自動発信</h3>
+        <p>クラウド電話（Twilio）から放送装置へ発信し、プッシュ信号を自動送信します。</p>
+      </div>
+      <div class="flow-card">
+        <span class="flow-step">STEP 4</span>
+        <span class="flow-icon">📢</span>
+        <h3>AIアナウンサーが放送</h3>
+        <p>自然な日本語音声で原稿を吹き込み完了。暗証番号はシートから自動消去されます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo-video">
+    <h2>🎥 実際の放送の様子（YouTubeショート）</h2>
+    <p class="section-sub">スマホでフォームを送信してから、実際に屋外スピーカーからAI音声が流れるまでの実演映像です。</p>
+    <div class="video-box">
+      <p><strong>YouTubeショート動画 埋め込みエリア</strong></p>
+      <p style="font-size:0.85rem; color:#94a3b8; margin-top:4px;">※公開時にYouTubeの「共有 ＞ 埋め込む」コードをここに貼り付けてください</p>
+      <div class="video-frame">
+        <span style="font-size:2.5rem; margin-bottom:12px;">📲 ➔ 📢</span>
+        <p><strong>YouTube Shorts (9:16)</strong></p>
+        <p style="margin-top:8px; font-size:0.82rem;">「スマホ送信から10秒で町内放送が流れる様子」</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔒 地域インフラを守る4重のセキュリティ</h2>
+    <p class="section-sub">「部外者が勝手に放送できないか？」「暗証番号が漏れないか？」を防ぐ安全設計を組み込んでいます。</p>
+    <div class="sec-grid">
+      <div class="sec-item">
+        <h3>1. Googleログイン必須</h3>
+        <p>確認済みメールアドレスを自動収集し、なりすまし送信を防止します。</p>
+      </div>
+      <div class="sec-item">
+        <h3>2. 許可ユーザーリスト認証</h3>
+        <p>管理者が登録した役員アカウント以外の送信はシステムが即座に拒否します。</p>
+      </div>
+      <div class="sec-item">
+        <h3>3. 4桁IDの自動消去（****）</h3>
+        <p>発信完了と同時にスプレッドシート上のIDを自動マスキングし、履歴からの漏洩を防ぎます。</p>
+      </div>
+      <div class="sec-item">
+        <h3>4. 深夜停止時間の自動ブロック</h3>
+        <p>装置の定期メンテナンス時間帯（02:35〜02:45）の誤操作を自動でブロックします。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup-guide">
+    <h2>💰 ランニングコストとプログラム公開（GitHub）</h2>
+    <p class="section-sub">同じ地区放送装置をご利用の他町内会・自治体でも無償で複製・導入いただけます。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>利用サービス</th>
+          <th>費用目安</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>入力画面・管理台帳・制御プログラム</td>
+          <td>Googleフォーム / スプレッドシート / GAS</td>
+          <td><strong>0円（無料）</strong></td>
+        </tr>
+        <tr>
+          <td>自動発信用の国内050電話番号</td>
+          <td>Twilio（Japan National 050番号）</td>
+          <td><strong>月額 約750円前後</strong></td>
+        </tr>
+        <tr>
+          <td>放送登録時の通話料</td>
+          <td>Twilio 国内音声通話（1回約1〜2分）</td>
+          <td><strong>1回あたり 数円〜十数円</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:24px; padding:20px; background:#f1f5f9; border-radius:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <strong>📂 ソースコード・詳細構築マニュアル（GitHub）</strong>
+        <p style="font-size:0.88rem; color:var(--muted);">Google Apps Script（Code.gs）とセットアップ手順書をMITライセンスで公開しています。</p>
+      </div>
+      <a href="https://github.com/" target="_blank" class="btn" style="background:var(--dark); color:#fff;">GitHubリポジトリを見る →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>地区放送（防災無線）自動音声発信システム オープンプロジェクト | Licensed under MIT</p>
+</footer>
+
+</body>
+</html>
