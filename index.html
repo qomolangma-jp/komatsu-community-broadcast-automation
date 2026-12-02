@@ -131,7 +131,7 @@
   .ba-box ul { padding-left: 20px; }
   .ba-box li { margin-bottom: 8px; font-size: 0.94rem; }
 
-  /* Video Placeholder */
+  /* Video */
   .video-box {
     background: #0f172a;
     color: #fff;
@@ -140,19 +140,17 @@
     text-align: center;
   }
   .video-frame {
-    max-width: 320px;
+    width: 100%;
+    max-width: 360px;
     aspect-ratio: 9 / 16;
     margin: 20px auto 0;
-    background: #1e293b;
-    border: 2px dashed #475569;
     border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    color: #cbd5e1;
-    font-size: 0.9rem;
+    overflow: hidden;
+  }
+  .video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 
   /* Security Grid */
@@ -188,10 +186,10 @@
 <header>
   <span class="badge">地域DX・防災無線自動化オープンプロジェクト</span>
   <h1>スマホひとつで町内放送！<br>地区放送システム自動音声発信</h1>
-  <p>Googleフォームに文章を入力するだけで、AIアナウンサーが地区放送装置へ自動発信。<br>固定電話への移動や緊張する肉声吹き込みをなくし、誰でも・どこからでも確実な情報伝達を実現しました。</p>
+  <p>Googleフォームに放送原稿を入力するだけで、Twilio経由で地区放送装置へ自動発信。<br>AIアナウンサー（Neural2）の音声で、即時放送も日時指定の予約放送も行えます。</p>
   <div class="cta-group">
     <a href="#demo-video" class="btn btn-white">▶ 実際の放送映像を見る</a>
-    <a href="#setup-guide" class="btn btn-outline">⚙️ 仕組み・導入手順（GitHub）</a>
+    <a href="#setup-guide" class="btn btn-outline">⚙️ 仕組み・導入手順</a>
   </div>
 </header>
 
@@ -212,10 +210,10 @@
       <div class="ba-box ba-after">
         <h3>✅ システム導入後（After）</h3>
         <ul>
-          <li>スマホやPCから<strong>外出先でも10秒で放送指示</strong>が可能</li>
+          <li>スマホやPCから<strong>どこからでも放送指示</strong>が可能</li>
           <li>ガイダンス待機からプッシュ操作まで<strong>完全自動化</strong></li>
-          <li>最新の日本語AI音声で<strong>高齢者にも聞き取りやすい放送</strong></li>
-          <li>送信者・日時・原稿・通話録音を<strong>スプレッドシートに自動記録</strong></li>
+          <li><strong>AIアナウンサー（Neural2）</strong>による聞き取りやすい均一な音声</li>
+          <li>送信者・日時・原稿・通話録音を<strong>履歴として管理</strong></li>
         </ul>
       </div>
     </div>
@@ -229,13 +227,13 @@
         <span class="flow-step">STEP 1</span>
         <span class="flow-icon">📱</span>
         <h3>フォームに入力</h3>
-        <p>許可された役員がスマホから「4桁ID・放送原稿・日時」を送信します。</p>
+        <p>許可された担当者が「4桁ID・放送原稿・放送タイミング」を送信します。</p>
       </div>
       <div class="flow-card">
         <span class="flow-step">STEP 2</span>
         <span class="flow-icon">🛡️</span>
         <h3>本人確認と予約管理</h3>
-        <p>Googleアカウントを許可リストと照合し、即時または指定時刻に自動起動します。</p>
+        <p>Googleアカウントを許可ユーザーシートと照合し、即時または予約時刻に処理します。</p>
       </div>
       <div class="flow-card">
         <span class="flow-step">STEP 3</span>
@@ -247,21 +245,23 @@
         <span class="flow-step">STEP 4</span>
         <span class="flow-icon">📢</span>
         <h3>AIアナウンサーが放送</h3>
-        <p>自然な日本語音声で原稿を吹き込み完了。暗証番号はシートから自動消去されます。</p>
+        <p>Neural2の日本語音声で原稿を読み上げます。処理完了後、シートの4桁IDを「****」にします。</p>
       </div>
     </div>
   </section>
 
   <section id="demo-video">
     <h2>🎥 実際の放送の様子（YouTubeショート）</h2>
-    <p class="section-sub">スマホでフォームを送信してから、実際に屋外スピーカーからAI音声が流れるまでの実演映像です。</p>
+    <p class="section-sub">フォームからの放送指示と、地区放送装置から実際に放送される様子をご覧いただけます。</p>
     <div class="video-box">
-      <p><strong>YouTubeショート動画 埋め込みエリア</strong></p>
-      <p style="font-size:0.85rem; color:#94a3b8; margin-top:4px;">※公開時にYouTubeの「共有 ＞ 埋め込む」コードをここに貼り付けてください</p>
       <div class="video-frame">
-        <span style="font-size:2.5rem; margin-bottom:12px;">📲 ➔ 📢</span>
-        <p><strong>YouTube Shorts (9:16)</strong></p>
-        <p style="margin-top:8px; font-size:0.82rem;">「スマホ送信から10秒で町内放送が流れる様子」</p>
+        <iframe
+          src="https://www.youtube.com/embed/p9rKt_0fd_s"
+          title="地区放送自動音声発信システムの放送デモ"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
       </div>
     </div>
   </section>
@@ -276,22 +276,28 @@
       </div>
       <div class="sec-item">
         <h3>2. 許可ユーザーリスト認証</h3>
-        <p>管理者が登録した役員アカウント以外の送信はシステムが即座に拒否します。</p>
+        <p>「許可ユーザー」シートに登録されたアカウント以外の送信はブロックします。</p>
       </div>
       <div class="sec-item">
         <h3>3. 4桁IDの自動消去（****）</h3>
-        <p>発信完了と同時にスプレッドシート上のIDを自動マスキングし、履歴からの漏洩を防ぎます。</p>
+        <p>発信処理完了後、スプレッドシート上のIDを「****」に上書きします。</p>
       </div>
       <div class="sec-item">
         <h3>4. 深夜停止時間の自動ブロック</h3>
-        <p>装置の定期メンテナンス時間帯（02:35〜02:45）の誤操作を自動でブロックします。</p>
+        <p>装置の定期停止時間帯（毎日02:35〜02:45）は放送・予約を拒否します。</p>
       </div>
     </div>
   </section>
 
   <section id="setup-guide">
-    <h2>💰 ランニングコストとプログラム公開（GitHub）</h2>
-    <p class="section-sub">同じ地区放送装置をご利用の他町内会・自治体でも無償で複製・導入いただけます。</p>
+    <h2>⚙️ 導入手順とランニングコスト</h2>
+    <p class="section-sub">Googleフォーム・スプレッドシート・GASとTwilioを設定して利用します。詳細な手順とコードはGitHubで公開しています。</p>
+    <ol style="padding-left:24px; margin-bottom:24px;">
+      <li><strong>Twilio：</strong>アカウントを作成して本人確認を完了し、日本の050番号を取得します。</li>
+      <li><strong>フォームとシート：</strong>確認済みメールアドレスの収集を有効にし、4桁ID・原稿・タイミング・放送日・放送時刻の質問を作成します。スプレッドシートには「許可ユーザー」シートを追加します。</li>
+      <li><strong>Apps Script：</strong>リポジトリの<code>Code.gs</code>を設定し、スクリプトプロパティにTwilioのSID・Auth Token・発信元番号・放送装置番号を登録して、フォーム送信時の<code>onFormSubmit</code>トリガーを設定します。</li>
+    </ol>
+    <p style="margin-bottom:20px; font-size:0.9rem; color:var(--muted);">放送原稿は800〜1,000文字以内を目安にしてください。スプレッドシートには実行結果と実行者も記録されます。</p>
     <table>
       <thead>
         <tr>
@@ -308,12 +314,12 @@
         </tr>
         <tr>
           <td>自動発信用の国内050電話番号</td>
-          <td>Twilio（Japan National 050番号）</td>
+          <td>Twilio 国内050番号</td>
           <td><strong>月額 約750円前後</strong></td>
         </tr>
         <tr>
           <td>放送登録時の通話料</td>
-          <td>Twilio 国内音声通話（1回約1〜2分）</td>
+          <td>Twilio 国内音声通話</td>
           <td><strong>1回あたり 数円〜十数円</strong></td>
         </tr>
       </tbody>
@@ -323,7 +329,7 @@
         <strong>📂 ソースコード・詳細構築マニュアル（GitHub）</strong>
         <p style="font-size:0.88rem; color:var(--muted);">Google Apps Script（Code.gs）とセットアップ手順書をMITライセンスで公開しています。</p>
       </div>
-      <a href="https://github.com/" target="_blank" class="btn" style="background:var(--dark); color:#fff;">GitHubリポジトリを見る →</a>
+      <a href="https://github.com/qomolangma-jp/komatsu-community-broadcast-automation" target="_blank" rel="noopener noreferrer" class="btn" style="background:var(--dark); color:#fff;">GitHubリポジトリを見る →</a>
     </div>
   </section>
 </main>
